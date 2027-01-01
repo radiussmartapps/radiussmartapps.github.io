@@ -3,87 +3,304 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radius Smart Apps — Smart Scanner</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f6f8fb;
-      color: #1a1f2c;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 720px;
-      margin: 48px auto;
-      padding: 0 20px;
-    }
-    .card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 36px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-    }
-    .badge {
-      display: inline-block;
-      background: #e8f0fe;
-      color: #1a56db;
-      font-weight: 600;
-      font-size: 13px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 { margin: 0 0 12px; font-size: 28px; }
-    h2 { margin-top: 28px; font-size: 20px; }
-    p { color: #475569; }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-    a.btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
-    }
-    a.primary { background: #1a56db; color: #ffffff; }
-    a.secondary { background: #eef2f7; color: #1a1f2c; }
-    footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 14px;
-      color: #64748b;
-    }
-  </style>
+  <title>Radius Smart Apps — Smart Scanner for Android</title>
+  <meta
+    name="description"
+    content="Smart Scanner by Radius Smart Apps: Fast, private on-device document scanner, OCR text extractor, signature studio, and complete PDF toolkit for Android."
+  />
+  <meta property="og:title" content="Smart Scanner by Radius Smart Apps" />
+  <meta
+    property="og:description"
+    content="Scan documents, extract text with on-device OCR, sign, merge, split, compress, and protect PDFs privately on your Android phone."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://radiussmartapps.github.io/" />
+  <!-- Optional: paste your Google Search Console verification meta tag right below this line later -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <span class="badge">Android Developer</span>
-      <h1>Radius Smart Apps</h1>
-      <p>
-        We build fast, privacy-focused Android productivity tools designed to work
-        directly on your device.
-      </p>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2" />
+            <path d="M17 4h2a1 1 0 0 1 1 1v2" />
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2" />
+            <path d="M7 20H5a1 1 0 0 1-1-1v-2" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+          </svg>
+        </span>
+        <span>Radius Smart Apps</span>
+      </a>
 
-      <h2>Smart Scanner</h2>
-      <p>
-        Scan documents, convert images to PDF, extract text with on-device OCR,
-        merge, split, sign, protect, resize, and organize PDF files—all processed
-        locally on your Android device.
-      </p>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-hide-sm" href="#features">Features</a>
+        <a class="nav-hide-sm" href="#toolkit">PDF Toolkit</a>
+        <a class="nav-hide-sm" href="#privacy">Privacy</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
 
-      <div class="links">
-        <a class="btn primary" href="privacy-policy.html">Privacy Policy</a>
-        <a class="btn secondary" href="mailto:radius.smartapps@gmail.com">Contact Support</a>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Android App &middot; Coming Soon to Google Play</div>
+          <h1>Smart Scanner.<br />Crisp Scans, Private PDFs.</h1>
+          <p class="hero-lead">
+            Turn paper documents, ID cards, receipts, and notes into studio-clean PDFs
+            with automatic edge detection, on-device OCR, ink signatures, and a full
+            offline PDF toolkit—all processed directly on your phone.
+          </p>
+
+          <div class="hero-actions">
+            <!-- Once published on Google Play, replace #support with your Google Play URL -->
+            <a class="btn btn-primary" href="#features">Explore Smart Scanner</a>
+            <a class="btn btn-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-item"><span class="trust-dot"></span>100% On-Device Processing</span>
+            <span class="trust-item"><span class="trust-dot"></span>No Account Required</span>
+            <span class="trust-item"><span class="trust-dot"></span>Zero Document Uploads</span>
+          </div>
+        </div>
+
+        <div class="device-stage" aria-label="Smart Scanner visual preview">
+          <div class="phone-frame">
+            <div class="phone-top">
+              <span class="phone-title">Smart Scanner</span>
+              <span class="status-pill">On-Device</span>
+            </div>
+
+            <div class="scan-preview">
+              <div class="scan-sheet">
+                <div class="sheet-line title"></div>
+                <div class="sheet-line"></div>
+                <div class="sheet-line short"></div>
+                <div class="sheet-line"></div>
+                <div class="sheet-line shorter"></div>
+              </div>
+              <div class="scan-caption">
+                <span>Auto-cropped &bull; Magic Color</span>
+                <span>PDF Ready</span>
+              </div>
+            </div>
+
+            <div class="mini-tools">
+              <div class="mini-tool">OCR Text<span>On-Device</span></div>
+              <div class="mini-tool">Sign PDF<span>Draw / Scan</span></div>
+              <div class="mini-tool">Protect<span>Password Lock</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for speed, clarity, and everyday document work</h2>
+          <p>
+            Clean Material Design 3 interface with Light and True OLED Dark themes—designed
+            so scanning and editing feel effortless.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" />
+                <rect x="7" y="7" width="10" height="10" rx="1.5" />
+              </svg>
+            </div>
+            <h3>Smart Auto-Capture &amp; ID Mode</h3>
+            <p>
+              Automatic page edge detection, perspective straightening, batch multi-page
+              scanning, and dedicated single or double-sided ID card layout.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v18M12 8l5-2M12 12l7-2M12 16l5-1.5" />
+              </svg>
+            </div>
+            <h3>Studio Enhancement &amp; Filters</h3>
+            <p>
+              Clean up shadows and uneven lighting with Magic Color, crisp Black &amp; White,
+              Grayscale, and fine Brightness, Contrast, and Gamma controls.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h10M4 18h14" />
+              </svg>
+            </div>
+            <h3>Instant On-Device OCR</h3>
+            <p>
+              Extract editable text directly from your camera or saved pages with zero
+              internet required. Copy, share, or save extracted notes in one tap.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+              </svg>
+            </div>
+            <h3>Signature Studio &amp; Markup</h3>
+            <p>
+              Draw, type, or scan your ink signature from paper and place it cleanly on
+              contracts and forms—plus highlight, annotate, or whiteout text.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M9 3v18M3 9h18" />
+              </svg>
+            </div>
+            <h3>Photo &amp; Document Resizer</h3>
+            <p>
+              Resize photos and scanned pages to exact passport, exam portal, print, or
+              target KB file sizes with live preview before saving.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3" />
+              </svg>
+            </div>
+            <h3>QR Scanner &amp; Generator</h3>
+            <p>
+              Quickly scan QR codes and barcodes or generate clean QR codes for links,
+              contact info, Wi-Fi, and plain text right inside the app.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PDF Toolkit -->
+    <section id="toolkit" class="section">
+      <div class="container">
+        <div class="toolkit-box">
+          <div class="section-header" style="margin-bottom: 12px;">
+            <h2>Complete Offline PDF Toolkit</h2>
+            <p>
+              Every essential PDF workflow built right into Smart Scanner—no cloud queues,
+              no file upload limits, and no external web converters.
+            </p>
+          </div>
+          <div class="tool-pills">
+            <span class="tool-pill">Images to PDF</span>
+            <span class="tool-pill">PDF to Images</span>
+            <span class="tool-pill">Merge PDFs</span>
+            <span class="tool-pill">Split PDF</span>
+            <span class="tool-pill">Compress PDF</span>
+            <span class="tool-pill">Organize &amp; Reorder Pages</span>
+            <span class="tool-pill">Protect PDF (Password Lock)</span>
+            <span class="tool-pill">Unlock PDF</span>
+            <span class="tool-pill">Add Watermark</span>
+            <span class="tool-pill">Add Page Numbers</span>
+            <span class="tool-pill">Word (.docx) &amp; Text to PDF</span>
+            <span class="tool-pill">Create ZIP Archive</span>
+            <span class="tool-pill">Folders &amp; Smart Search</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Architecture -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="privacy-banner">
+          <div>
+            <h2>Your documents belong only on your device.</h2>
+            <p>
+              Smart Scanner is engineered from the ground up for local processing.
+              We do not run document storage servers, and we never ask for broad
+              all-files storage access.
+            </p>
+            <a class="btn btn-primary" href="privacy-policy.html">View Full Privacy Policy</a>
+          </div>
+
+          <ul class="privacy-list">
+            <li><strong>Local Processing:</strong> Scans, OCR text, signatures, and password-locked PDFs stay on your phone.</li>
+            <li><strong>Least-Privilege Permissions:</strong> Uses Android's official Photo Picker—only accessing files you explicitly pick.</li>
+            <li><strong>Transparent Ad Controls:</strong> Free app supported by Google AdMob with built-in UMP privacy consent controls in Settings.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & FAQ -->
+    <section id="support" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Support &amp; Developer Info</h2>
+          <p>
+            Have feedback, a feature request, or need help with Smart Scanner?
+            Reach out directly to the developer team.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="card">
+            <h3>Direct Support Email</h3>
+            <p style="margin-bottom: 16px;">
+              Email us anytime for bug reports, privacy questions, or suggestions.
+              We typically respond within 2 business days.
+            </p>
+            <a class="btn btn-secondary" href="mailto:radius.smartapps@gmail.com">
+              radius.smartapps@gmail.com
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>Managing Ad Privacy Inside the App</h3>
+            <p>
+              You can review or update your advertising consent choices anytime inside
+              Smart Scanner by opening <strong>Settings &rarr; Privacy and ads &rarr;
+              Manage ad privacy choices</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Radius Smart Apps</strong> &middot; Independent Android Developer
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:radius.smartapps@gmail.com">Contact</a>
       </div>
     </div>
-    <footer>&copy; Radius Smart Apps &middot; radius.smartapps@gmail.com</footer>
-  </div>
+  </footer>
 </body>
 </html>
