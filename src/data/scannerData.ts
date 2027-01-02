@@ -28,21 +28,20 @@ export interface ToolkitItem {
 
 export interface AppScreenshotItem {
   id: string;
-  step: string;
   shortLabel: string;
   title: string;
-  caption: string;
   imageSrc: string;
   imageAlt: string;
-  group: 'capture' | 'edit' | 'manage';
+  isRawOled?: boolean;
 }
 
-export interface OledScreenItem {
+export interface FeatureSpotlightItem {
   id: string;
-  title: string;
-  caption: string;
-  imageSrc: string;
-  imageAlt: string;
+  tabLabel: string;
+  heading: string;
+  description: string;
+  highlights: string[];
+  screens: [AppScreenshotItem, AppScreenshotItem];
 }
 
 export interface FaqItem {
@@ -67,124 +66,156 @@ export const BRAND_CONFIG = {
 
 export const HERO_TRUST_ITEMS = [
   '100% On-Device',
-  'No Account Needed',
+  'No Account',
   'Zero Broad Permissions',
-  '15+ Offline PDF Tools',
+  '15+ PDF Tools',
 ] as const;
 
-export const WORKFLOW_SCREENSHOTS: AppScreenshotItem[] = [
+export const HERO_SHOWCASE_SCREENS: AppScreenshotItem[] = [
   {
     id: 'scan',
-    step: '01',
     shortLabel: 'Scan',
     title: 'Smart Document Scanner',
-    caption: 'Live auto-edge lock for Documents, ID Cards, Books & OCR.',
     imageSrc: '/assets/aistudio/1_5fd32c29.jpg',
-    imageAlt: 'Smart Scanner live camera viewfinder with automatic green document edge detection',
-    group: 'capture',
-  },
-  {
-    id: 'crop',
-    step: '02',
-    shortLabel: 'Crop',
-    title: 'Auto-Crop & Align',
-    caption: 'Precision quad corner handles and instant perspective correction.',
-    imageSrc: '/assets/aistudio/2_00b9e253.jpg',
-    imageAlt: 'Smart Scanner Auto-Crop and Align screen with four corner perspective handles',
-    group: 'capture',
+    imageAlt: 'Smart Scanner live camera viewfinder with automatic edge detection',
   },
   {
     id: 'enhance',
-    step: '03',
-    shortLabel: 'Enhance',
+    shortLabel: 'Filters',
     title: 'Enhance & Filters',
-    caption: 'Vivid Light, Contrast B&W, Soft Tone & fine intensity presets.',
     imageSrc: '/assets/aistudio/3_1cc36cad.jpg',
-    imageAlt: 'Smart Scanner Enhance and Filters studio showing Vivid Light and Contrast B&W presets',
-    group: 'edit',
+    imageAlt: 'Smart Scanner Enhance and Filters studio',
   },
   {
     id: 'sign',
-    step: '04',
     shortLabel: 'Sign',
     title: 'Sign Documents',
-    caption: 'Draw, type, or scan real ink signatures and markup pages.',
     imageSrc: '/assets/aistudio/4_d1a0a6aa.jpg',
-    imageAlt: 'Smart Scanner Signature Studio with Draw, Type, and Scan tabs',
-    group: 'edit',
+    imageAlt: 'Smart Scanner Signature Studio',
   },
   {
     id: 'ocr',
-    step: '05',
     shortLabel: 'OCR',
     title: 'Extract Text (OCR)',
-    caption: 'Offline text extraction with Smart Actions, copy & .TXT export.',
     imageSrc: '/assets/aistudio/6_62ac98e2.jpg',
-    imageAlt: 'Smart Scanner offline OCR sheet showing extracted text, word count, and Smart Actions',
-    group: 'edit',
-  },
-  {
-    id: 'tools',
-    step: '06',
-    shortLabel: 'Tools',
-    title: 'All-in-One PDF Tools',
-    caption: 'Merge, Split, Compress, Organize, Watermark, Lock & Convert.',
-    imageSrc: '/assets/aistudio/7_df0fa467.jpg',
-    imageAlt: 'Smart Scanner All-in-One PDF Tools hub in Light Mode',
-    group: 'manage',
-  },
-  {
-    id: 'folders',
-    step: '07',
-    shortLabel: 'Folders',
-    title: 'Secure File Manager',
-    caption: 'Organize Invoices, IDs, Receipts & Work inside local storage.',
-    imageSrc: '/assets/aistudio/5_00ad7f2e.jpg',
-    imageAlt: 'Smart Scanner Secure File Manager showing color-coded local folders',
-    group: 'manage',
-  },
-  {
-    id: 'export',
-    step: '08',
-    shortLabel: 'Export',
-    title: 'Easy Share & Export',
-    caption: 'Export PDF, Image, or ZIP with compression and password lock.',
-    imageSrc: '/assets/aistudio/8_110037a2.jpg',
-    imageAlt: 'Smart Scanner export sheet with PDF/Image toggle, compression, password protection, and ZIP packaging',
-    group: 'manage',
+    imageAlt: 'Smart Scanner offline OCR text extraction',
   },
 ];
 
-export const HERO_SHOWCASE_SCREENS: AppScreenshotItem[] = [
-  WORKFLOW_SCREENSHOTS[0], // Scan
-  WORKFLOW_SCREENSHOTS[1], // Crop
-  WORKFLOW_SCREENSHOTS[2], // Enhance
-  WORKFLOW_SCREENSHOTS[3], // Sign
-  WORKFLOW_SCREENSHOTS[4], // OCR
-  WORKFLOW_SCREENSHOTS[7], // Export
-];
-
-export const OLED_SHOWCASE_SCREENS: OledScreenItem[] = [
+export const FEATURE_SPOTLIGHTS: FeatureSpotlightItem[] = [
   {
-    id: 'oled-folders',
-    title: 'Private Folders',
-    caption: 'Color-coded local workspace on pure #000000 AMOLED.',
-    imageSrc: '/assets/aistudio/Screenshot_20270102_213425_Smart_Scanner_2462625a.jpg',
-    imageAlt: 'Smart Scanner Folders screen in True OLED Dark Mode',
+    id: 'capture',
+    tabLabel: 'Scan & Crop',
+    heading: 'Instant edge lock & perspective alignment.',
+    description:
+      'Capture single pages, two-sided ID cards, open books, and multi-page batches with automatic quad corner straightening.',
+    highlights: [
+      'Document, ID Card, Book & QR scan modes',
+      'Sub-pixel 4-corner perspective alignment',
+      'Hands-free auto shutter & batch capture',
+    ],
+    screens: [
+      {
+        id: 'spot-scan',
+        shortLabel: 'Scan',
+        title: 'Smart Document Scanner',
+        imageSrc: '/assets/aistudio/1_5fd32c29.jpg',
+        imageAlt: 'Smart Scanner camera viewfinder locking onto a document',
+      },
+      {
+        id: 'spot-crop',
+        shortLabel: 'Crop',
+        title: 'Auto-Crop & Align',
+        imageSrc: '/assets/aistudio/2_00b9e253.jpg',
+        imageAlt: 'Smart Scanner 4-corner auto-crop and perspective tool',
+      },
+    ],
   },
   {
-    id: 'oled-pdf-studio',
-    title: 'Import, Resize & PDF Studio',
-    caption: 'Photo, PDF & Word import alongside offline PDF tools.',
-    imageSrc: '/assets/aistudio/Screenshot_20270102_213432_Smart_Scanner_a1209636.jpg',
-    imageAlt: 'Smart Scanner Tools hub top view in True OLED Dark Mode showing Import, Create PDF, Resize, and PDF Studio',
+    id: 'enhance-sign',
+    tabLabel: 'Enhance & Sign',
+    heading: 'Studio filters & real ink signatures.',
+    description:
+      'Clean up shadows in one tap and sign contracts directly on your phone without printing.',
+    highlights: [
+      'Vivid Light, Contrast B&W & Soft Tone filters',
+      'Draw, type, or scan signatures from paper',
+      'Highlight, annotate & whiteout sensitive lines',
+    ],
+    screens: [
+      {
+        id: 'spot-enhance',
+        shortLabel: 'Enhance',
+        title: 'Enhance & Filters',
+        imageSrc: '/assets/aistudio/3_1cc36cad.jpg',
+        imageAlt: 'Smart Scanner Vivid Light and Contrast B&W filter presets',
+      },
+      {
+        id: 'spot-sign',
+        shortLabel: 'Sign',
+        title: 'Sign Documents',
+        imageSrc: '/assets/aistudio/4_d1a0a6aa.jpg',
+        imageAlt: 'Smart Scanner Signature Studio with Draw, Type, and Scan modes',
+      },
+    ],
   },
   {
-    id: 'oled-security-scan',
-    title: 'Security & Smart Scan',
-    caption: 'Protect, Unlock, Signature, ZIP, QR & dedicated scan modes.',
-    imageSrc: '/assets/aistudio/Screenshot_20270102_213440_Smart_Scanner_c471b4e6.jpg',
-    imageAlt: 'Smart Scanner Tools hub showing Security & Export and Smart Scan modes in True OLED Dark Mode',
+    id: 'ocr-export',
+    tabLabel: 'OCR & Export',
+    heading: 'Offline text extraction & flexible export.',
+    description:
+      'Turn scans into editable text with zero internet, then share as compressed or password-locked PDFs.',
+    highlights: [
+      'Instant offline OCR with email & link detection',
+      'One-tap PDF, Image, .TXT, or ZIP export',
+      'Built-in compression & password encryption',
+    ],
+    screens: [
+      {
+        id: 'spot-ocr',
+        shortLabel: 'OCR',
+        title: 'Extract Text (OCR)',
+        imageSrc: '/assets/aistudio/6_62ac98e2.jpg',
+        imageAlt: 'Smart Scanner offline OCR sheet with extracted text and Smart Actions',
+      },
+      {
+        id: 'spot-export',
+        shortLabel: 'Export',
+        title: 'Easy Share & Export',
+        imageSrc: '/assets/aistudio/8_110037a2.jpg',
+        imageAlt: 'Smart Scanner export sheet with PDF compression, password lock, and ZIP toggle',
+      },
+    ],
+  },
+  {
+    id: 'oled-workspace',
+    tabLabel: 'Folders & OLED',
+    heading: 'Organized folders in Light & True #000000 OLED.',
+    description:
+      'Keep Invoices, IDs, and Receipts neatly organized locally with native Material 3 Light and pure-black AMOLED themes.',
+    highlights: [
+      'Color-coded local folders inside private storage',
+      'True #000000 OLED Dark Mode for zero eye strain',
+      'Unified hub for all 15+ offline PDF & resize tools',
+    ],
+    screens: [
+      {
+        id: 'spot-oled-folders',
+        shortLabel: 'OLED Folders',
+        title: 'True OLED Folders',
+        imageSrc: '/assets/aistudio/Screenshot_20270102_213425_Smart_Scanner_2462625a.jpg',
+        imageAlt: 'Smart Scanner Folders screen in True OLED Dark Mode',
+        isRawOled: true,
+      },
+      {
+        id: 'spot-oled-tools',
+        shortLabel: 'OLED Tools',
+        title: 'True OLED PDF Studio',
+        imageSrc: '/assets/aistudio/Screenshot_20270102_213432_Smart_Scanner_a1209636.jpg',
+        imageAlt: 'Smart Scanner Tools hub in True OLED Dark Mode',
+        isRawOled: true,
+      },
+    ],
   },
 ];
 
@@ -199,7 +230,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'merge-pdf',
     title: 'Merge PDF',
-    summary: 'Combine multiple PDFs and scans in custom order.',
+    summary: 'Combine multiple PDFs in order',
     categories: ['PDF'],
     keywords: ['combine', 'join', 'binder', 'multi-page'],
     iconName: 'merge',
@@ -207,15 +238,15 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'split-pages',
     title: 'Split Pages',
-    summary: 'Extract custom ranges or burst pages into separate files.',
+    summary: 'Extract custom page ranges',
     categories: ['PDF'],
     keywords: ['extract', 'range', 'separate', 'divide'],
     iconName: 'split',
   },
   {
     id: 'compress-pdf',
-    title: 'Compress PDF (Exact KB)',
-    summary: 'Shrink PDFs to strict target KB or MB portal limits.',
+    title: 'Compress PDF',
+    summary: 'Exact target-KB size solver',
     categories: ['PDF', 'Resize'],
     keywords: ['kb', 'mb', 'shrink', 'reduce size', 'portal', 'optimize'],
     iconName: 'compress',
@@ -223,7 +254,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'organize-pages',
     title: 'Organize Pages',
-    summary: 'Drag to reorder, rotate 90°, or delete pages visually.',
+    summary: 'Reorder, rotate & delete pages',
     categories: ['PDF'],
     keywords: ['reorder', 'rotate', 'delete page', 'rearrange'],
     iconName: 'organize',
@@ -231,7 +262,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'protect-pdf',
     title: 'Protect PDF',
-    summary: 'Encrypt confidential PDFs with a local password.',
+    summary: 'Local password encryption',
     categories: ['PDF'],
     keywords: ['encrypt', 'security', 'lock', 'password', 'aes'],
     iconName: 'lock',
@@ -239,7 +270,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'unlock-pdf',
     title: 'Unlock PDF',
-    summary: 'Remove password prompts from PDFs you own.',
+    summary: 'Remove password prompts',
     categories: ['PDF'],
     keywords: ['decrypt', 'remove password', 'open'],
     iconName: 'unlock',
@@ -247,7 +278,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'watermark-studio',
     title: 'Watermark',
-    summary: 'Stamp diagonal or tiled text overlays with custom opacity.',
+    summary: 'Custom text stamps & opacity',
     categories: ['PDF'],
     keywords: ['stamp', 'confidential', 'draft', 'overlay'],
     iconName: 'watermark',
@@ -255,7 +286,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'page-numbers',
     title: 'Page Numbers',
-    summary: 'Add clean header or footer numbering across documents.',
+    summary: 'Clean header or footer numbering',
     categories: ['PDF'],
     keywords: ['pagination', 'footer', 'header', 'index'],
     iconName: 'numbers',
@@ -263,7 +294,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'fillable-forms-markup',
     title: 'Forms & Markup',
-    summary: 'Fill PDF fields, highlight text, annotate, or whiteout.',
+    summary: 'Fill fields, highlight & annotate',
     categories: ['PDF'],
     keywords: ['form', 'annotate', 'highlight', 'whiteout', 'sign'],
     iconName: 'forms',
@@ -271,15 +302,15 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'create-pdf',
     title: 'Create PDF',
-    summary: 'Author clean A4 or Letter PDFs from notes and text.',
+    summary: 'Author clean PDFs from text',
     categories: ['Convert'],
     keywords: ['new pdf', 'notes', 'text to pdf', 'write'],
     iconName: 'create',
   },
   {
     id: 'docx-to-pdf',
-    title: 'Word (.docx) to PDF',
-    summary: 'Convert Word documents into crisp PDFs offline.',
+    title: 'Word to PDF',
+    summary: 'Offline .docx conversion',
     categories: ['Convert'],
     keywords: ['word', 'docx', 'document', 'office', 'text'],
     iconName: 'docx',
@@ -287,7 +318,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'images-to-pdf',
     title: 'Images to PDF',
-    summary: 'Compile selected photos into framed multi-page PDFs.',
+    summary: 'Compile photos into A4 PDFs',
     categories: ['Convert'],
     keywords: ['jpg to pdf', 'png to pdf', 'gallery', 'photos'],
     iconName: 'img2pdf',
@@ -295,7 +326,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'pdf-to-images',
     title: 'PDF to Image',
-    summary: 'Export pages as crisp PNG/JPG or one continuous long image.',
+    summary: 'High-DPI PNG/JPG & long stitch',
     categories: ['Convert'],
     keywords: ['pdf to jpg', 'pdf to png', 'long image', 'stitch'],
     iconName: 'pdf2img',
@@ -303,15 +334,15 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'zip-archive',
     title: 'ZIP Archive',
-    summary: 'Bundle multiple PDFs and scans into one .zip package.',
+    summary: 'Bundle files into one .zip',
     categories: ['Convert'],
     keywords: ['zip', 'archive', 'bundle', 'package'],
     iconName: 'zip',
   },
   {
     id: 'photo-doc-resizer',
-    title: 'Photo & Doc Resizer',
-    summary: 'Resize to exact px, cm/mm, 150–600 DPI, and target KB.',
+    title: 'Photo Resizer',
+    summary: 'Exact px, cm, DPI & target KB',
     categories: ['Resize'],
     keywords: ['passport', 'exam', 'dpi', 'pixels', 'kb', 'dimensions'],
     iconName: 'resizer',
@@ -319,71 +350,36 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'signature-resizer',
     title: 'Signature Resizer',
-    summary: 'Clean paper ink and export to exact portal px & 10–50 KB.',
+    summary: 'Clean ink & 10–50 KB portal export',
     categories: ['Resize'],
     keywords: ['signature', 'ink', 'portal', '140x60', '20kb'],
     iconName: 'sigresize',
   },
 ];
 
-export const PRIVACY_COMPARISON_ROWS = [
-  {
-    dimension: 'Scanning & OCR',
-    smartScanner: '100% local on Android hardware',
-    typicalCloudApp: 'Uploaded to remote cloud servers',
-  },
-  {
-    dimension: 'Account Required',
-    smartScanner: 'None — instant access',
-    typicalCloudApp: 'Mandatory login or email wall',
-  },
-  {
-    dimension: 'Storage Access',
-    smartScanner: 'System Photo Picker (selected files only)',
-    typicalCloudApp: 'Broad gallery or all-files read access',
-  },
-  {
-    dimension: 'Signatures & Locks',
-    smartScanner: 'Private local app sandbox only',
-    typicalCloudApp: 'Synced to third-party cloud storage',
-  },
-] as const;
-
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'cloud-uploads',
     question: 'Are my scans or PDFs ever uploaded to a server?',
     answer:
-      'Never. Every scan, OCR extraction, signature, and encrypted PDF runs 100% locally on your Android phone and leaves only when you tap Share or Export.',
+      'Never. Every scan, OCR extraction, signature, and encrypted PDF stays 100% on your Android phone until you tap Share or Export.',
   },
   {
     id: 'photo-picker',
-    question: 'Why are no broad gallery or storage permissions needed?',
+    question: 'Does Smart Scanner require broad storage permissions?',
     answer:
-      'Smart Scanner uses Android’s official Photo Picker and Document Picker, opening only the specific file you select.',
+      'No. It uses Android’s system Photo Picker and Document Picker, opening only the exact file you choose.',
   },
   {
     id: 'offline-ocr-tools',
-    question: 'Do OCR and all 15+ PDF tools work offline?',
+    question: 'Do OCR and the PDF tools work without internet?',
     answer:
-      'Yes. Scanning, filters, OCR, signatures, Word-to-PDF, exact-KB compression, password locking, and resizing work without internet.',
-  },
-  {
-    id: 'exact-kb-resizer',
-    question: 'How does exact-KB compression and resizing work?',
-    answer:
-      'Set a target KB ceiling alongside exact pixel, mm/cm, or DPI dimensions for passport, signature, and government portal uploads.',
+      'Yes. Scanning, filters, OCR, signatures, Word conversion, exact-KB compression, and password locking all run completely offline.',
   },
   {
     id: 'ads-and-consent',
     question: 'How is the app free, and how do I manage ad privacy?',
     answer:
-      'Smart Scanner is free and supported by Google AdMob. Manage consent anytime in Settings → Privacy and ads → Manage ad privacy choices.',
-  },
-  {
-    id: 'backups-and-deletion',
-    question: 'Where are files stored, and how do I delete them?',
-    answer:
-      'Files stay in isolated app storage (com.radius.smartscanner.cxxlwa). Export anytime, or delete scans and uninstall to erase local data permanently.',
+      'Smart Scanner is free and supported by Google AdMob. You can update consent anytime in Settings → Privacy and ads.',
   },
 ];

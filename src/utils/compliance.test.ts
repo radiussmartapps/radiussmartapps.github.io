@@ -5,8 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BRAND_CONFIG,
-  OLED_SHOWCASE_SCREENS,
-  WORKFLOW_SCREENSHOTS,
+  FEATURE_SPOTLIGHTS,
+  HERO_SHOWCASE_SCREENS,
 } from '../data/scannerData';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -33,11 +33,11 @@ test('app-ads.txt is preserved verbatim at root and public/app-ads.txt', () => {
 });
 
 test('all referenced Smart Scanner app screenshots and official icon exist in public/', () => {
-  const assetPaths = [
+  const assetPaths = new Set<string>([
     BRAND_CONFIG.appIconSrc,
-    ...WORKFLOW_SCREENSHOTS.map((s) => s.imageSrc),
-    ...OLED_SHOWCASE_SCREENS.map((s) => s.imageSrc),
-  ];
+    ...HERO_SHOWCASE_SCREENS.map((s) => s.imageSrc),
+    ...FEATURE_SPOTLIGHTS.flatMap((f) => f.screens.map((s) => s.imageSrc)),
+  ]);
 
   for (const webPath of assetPaths) {
     const diskPath = path.join(ROOT, 'public', webPath.replace(/^\//, ''));
