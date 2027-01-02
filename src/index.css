@@ -47,19 +47,3 @@
     text-wrap: balance;
   }
 }
-
-@keyframes scanBeam {
-  0%,
-  100% {
-    transform: translateY(0px);
-    opacity: 0.92;
-  }
-  50% {
-    transform: translateY(108px);
-    opacity: 1;
-  }
-}
-
-.animate-scan-beam {
-  animation: scanBeam 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}

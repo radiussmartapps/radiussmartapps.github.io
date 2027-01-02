@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRAND_CONFIG } from '../data/scannerData';
+import {
+  BRAND_CONFIG,
+  OLED_SHOWCASE_SCREENS,
+  WORKFLOW_SCREENSHOTS,
+} from '../data/scannerData';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -26,6 +30,21 @@ test('app-ads.txt is preserved verbatim at root and public/app-ads.txt', () => {
   const publicAds = fs.readFileSync(path.join(ROOT, 'public/app-ads.txt'), 'utf-8').trim();
   assert.equal(rootAds, BRAND_CONFIG.admobAppAdsLine);
   assert.equal(publicAds, BRAND_CONFIG.admobAppAdsLine);
+});
+
+test('all referenced Smart Scanner app screenshots and official icon exist in public/', () => {
+  const assetPaths = [
+    BRAND_CONFIG.appIconSrc,
+    ...WORKFLOW_SCREENSHOTS.map((s) => s.imageSrc),
+    ...OLED_SHOWCASE_SCREENS.map((s) => s.imageSrc),
+  ];
+
+  for (const webPath of assetPaths) {
+    const diskPath = path.join(ROOT, 'public', webPath.replace(/^\//, ''));
+    assert.ok(fs.existsSync(diskPath), `Missing public asset on disk: ${diskPath}`);
+    const stat = fs.statSync(diskPath);
+    assert.ok(stat.size > 1000, `Asset appears unexpectedly empty: ${diskPath}`);
+  }
 });
 
 test('privacy-policy.html and terms.html remain standalone HTML pages with required disclosures', () => {

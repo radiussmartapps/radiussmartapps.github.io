@@ -15,29 +15,23 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0B1221]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0B1221]/88 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 md:gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand Lockup */}
+        {/* Zone 1: Single Clean Brand Wordmark */}
         <a
           href="#top"
-          className="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#389BFF] rounded-lg"
+          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#389BFF] rounded-lg"
         >
-          <SmartScannerIcon size={32} className="shrink-0 shadow-sm shadow-[#0381FE]/30 rounded-[9px]" />
+          <SmartScannerIcon size={34} className="shrink-0" />
           <span className="font-display text-[15px] sm:text-base font-bold tracking-tight text-white">
             {BRAND_CONFIG.appName}
           </span>
-          <span className="hidden lg:inline text-slate-500" aria-hidden="true">
-            /
-          </span>
-          <span className="hidden lg:inline text-xs font-medium text-slate-300">
-            {BRAND_CONFIG.studioName}
-          </span>
         </a>
 
-        {/* Zone 2: Primary Navigation Links */}
+        {/* Zone 2: Concise Single-Line Navigation Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-slate-300"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -56,7 +50,7 @@ export const Navbar: React.FC = () => {
             href={BRAND_CONFIG.googlePlayUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-[#0381FE] px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm shadow-[#0381FE]/30 transition-all duration-150 hover:bg-[#1d8eff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#389BFF] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#0381FE] px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm shadow-[#0381FE]/30 transition-colors duration-150 hover:bg-[#1d8eff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#389BFF] whitespace-nowrap shrink-0"
           >
             <span className="sm:hidden">Google Play</span>
             <span className="hidden sm:inline">Get on Google Play</span>

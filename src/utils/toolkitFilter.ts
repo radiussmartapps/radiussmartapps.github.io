@@ -24,7 +24,6 @@ export function filterToolkitItems(
     const haystack = [
       item.title,
       item.summary,
-      item.specNote,
       ...item.categories,
       ...item.keywords,
     ]

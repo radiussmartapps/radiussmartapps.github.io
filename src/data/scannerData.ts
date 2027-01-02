@@ -5,7 +5,6 @@ export interface ToolkitItem {
   id: string;
   title: string;
   summary: string;
-  specNote: string;
   categories: ToolkitCategory[];
   keywords: string[];
   iconName:
@@ -27,12 +26,23 @@ export interface ToolkitItem {
     | 'sigresize';
 }
 
-export interface PhoneScreenItem {
-  id: 'camera' | 'enhance' | 'hub' | 'library' | 'ocr';
+export interface AppScreenshotItem {
+  id: string;
+  step: string;
   shortLabel: string;
   title: string;
   caption: string;
-  specLine: string;
+  imageSrc: string;
+  imageAlt: string;
+  group: 'capture' | 'edit' | 'manage';
+}
+
+export interface OledScreenItem {
+  id: string;
+  title: string;
+  caption: string;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 export interface FaqItem {
@@ -51,51 +61,130 @@ export const BRAND_CONFIG = {
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.radius.smartscanner.cxxlwa',
   googleSiteVerification: 'KxzDOUfYUar16qusn5zCIey9WKOO_1RsEY5d0r8Xs9M',
   admobAppAdsLine: 'google.com, pub-5937245532272825, DIRECT, f08c47fec0942fa0',
-  minAndroidSpec: 'Android 7.0+ (API 24+)',
+  minAndroidSpec: 'Android 7.0+',
+  appIconSrc: '/assets/aistudio/media_dc9c637832c83d2049a8b8faa95a356f_dc9c6378.png',
 } as const;
 
 export const HERO_TRUST_ITEMS = [
-  '100% On-Device Processing',
-  'No Account Required',
-  'Zero Broad Storage Permissions',
+  '100% On-Device',
+  'No Account Needed',
+  'Zero Broad Permissions',
   '15+ Offline PDF Tools',
 ] as const;
 
-export const PHONE_SCREENS: PhoneScreenItem[] = [
+export const WORKFLOW_SCREENSHOTS: AppScreenshotItem[] = [
   {
-    id: 'camera',
-    shortLabel: 'Camera',
-    title: 'Live Auto-Edge Camera',
-    caption: 'Real-time quad edge lock, perspective straightening, ID front/back framing, and batch multi-page capture.',
-    specLine: 'Auto-Capture · Perspective Dewarp · ID & Book Modes',
+    id: 'scan',
+    step: '01',
+    shortLabel: 'Scan',
+    title: 'Smart Document Scanner',
+    caption: 'Live auto-edge lock for Documents, ID Cards, Books & OCR.',
+    imageSrc: '/assets/aistudio/1_5fd32c29.jpg',
+    imageAlt: 'Smart Scanner live camera viewfinder with automatic green document edge detection',
+    group: 'capture',
+  },
+  {
+    id: 'crop',
+    step: '02',
+    shortLabel: 'Crop',
+    title: 'Auto-Crop & Align',
+    caption: 'Precision quad corner handles and instant perspective correction.',
+    imageSrc: '/assets/aistudio/2_00b9e253.jpg',
+    imageAlt: 'Smart Scanner Auto-Crop and Align screen with four corner perspective handles',
+    group: 'capture',
   },
   {
     id: 'enhance',
+    step: '03',
     shortLabel: 'Enhance',
-    title: 'Enhance & Signature Studio',
-    caption: 'Remove desk shadows with Magic Color or Crisp B&W, highlight clauses, and place real extracted ink signatures.',
-    specLine: 'Magic Color · Tone Sliders · Ink Signature Extraction',
+    title: 'Enhance & Filters',
+    caption: 'Vivid Light, Contrast B&W, Soft Tone & fine intensity presets.',
+    imageSrc: '/assets/aistudio/3_1cc36cad.jpg',
+    imageAlt: 'Smart Scanner Enhance and Filters studio showing Vivid Light and Contrast B&W presets',
+    group: 'edit',
   },
   {
-    id: 'hub',
-    shortLabel: 'PDF Hub',
-    title: '15+ Offline PDF Tools Hub',
-    caption: 'Merge, split, exact-KB compress, password-protect, convert Word (.docx), and resize documents without cloud queues.',
-    specLine: 'Local Engine · Target KB Solver · Zero Upload Limits',
-  },
-  {
-    id: 'library',
-    shortLabel: 'Library',
-    title: 'Private Files Library',
-    caption: 'Organize scans into local folders with instant offline title & OCR search inside your private Android app sandbox.',
-    specLine: 'Local Folders · Instant Search · Password-Locked PDFs',
+    id: 'sign',
+    step: '04',
+    shortLabel: 'Sign',
+    title: 'Sign Documents',
+    caption: 'Draw, type, or scan real ink signatures and markup pages.',
+    imageSrc: '/assets/aistudio/4_d1a0a6aa.jpg',
+    imageAlt: 'Smart Scanner Signature Studio with Draw, Type, and Scan tabs',
+    group: 'edit',
   },
   {
     id: 'ocr',
-    shortLabel: 'OLED OCR',
-    title: 'OLED Dark Mode OCR & Reader',
-    caption: 'Extract editable text with zero internet and read long PDFs comfortably in True #000000 OLED Night, Sepia, or Day themes.',
-    specLine: 'Offline Text Recognition · True OLED #000000 · Fillable Forms',
+    step: '05',
+    shortLabel: 'OCR',
+    title: 'Extract Text (OCR)',
+    caption: 'Offline text extraction with Smart Actions, copy & .TXT export.',
+    imageSrc: '/assets/aistudio/6_62ac98e2.jpg',
+    imageAlt: 'Smart Scanner offline OCR sheet showing extracted text, word count, and Smart Actions',
+    group: 'edit',
+  },
+  {
+    id: 'tools',
+    step: '06',
+    shortLabel: 'Tools',
+    title: 'All-in-One PDF Tools',
+    caption: 'Merge, Split, Compress, Organize, Watermark, Lock & Convert.',
+    imageSrc: '/assets/aistudio/7_df0fa467.jpg',
+    imageAlt: 'Smart Scanner All-in-One PDF Tools hub in Light Mode',
+    group: 'manage',
+  },
+  {
+    id: 'folders',
+    step: '07',
+    shortLabel: 'Folders',
+    title: 'Secure File Manager',
+    caption: 'Organize Invoices, IDs, Receipts & Work inside local storage.',
+    imageSrc: '/assets/aistudio/5_00ad7f2e.jpg',
+    imageAlt: 'Smart Scanner Secure File Manager showing color-coded local folders',
+    group: 'manage',
+  },
+  {
+    id: 'export',
+    step: '08',
+    shortLabel: 'Export',
+    title: 'Easy Share & Export',
+    caption: 'Export PDF, Image, or ZIP with compression and password lock.',
+    imageSrc: '/assets/aistudio/8_110037a2.jpg',
+    imageAlt: 'Smart Scanner export sheet with PDF/Image toggle, compression, password protection, and ZIP packaging',
+    group: 'manage',
+  },
+];
+
+export const HERO_SHOWCASE_SCREENS: AppScreenshotItem[] = [
+  WORKFLOW_SCREENSHOTS[0], // Scan
+  WORKFLOW_SCREENSHOTS[1], // Crop
+  WORKFLOW_SCREENSHOTS[2], // Enhance
+  WORKFLOW_SCREENSHOTS[3], // Sign
+  WORKFLOW_SCREENSHOTS[4], // OCR
+  WORKFLOW_SCREENSHOTS[7], // Export
+];
+
+export const OLED_SHOWCASE_SCREENS: OledScreenItem[] = [
+  {
+    id: 'oled-folders',
+    title: 'Private Folders',
+    caption: 'Color-coded local workspace on pure #000000 AMOLED.',
+    imageSrc: '/assets/aistudio/Screenshot_20270102_213425_Smart_Scanner_2462625a.jpg',
+    imageAlt: 'Smart Scanner Folders screen in True OLED Dark Mode',
+  },
+  {
+    id: 'oled-pdf-studio',
+    title: 'Import, Resize & PDF Studio',
+    caption: 'Photo, PDF & Word import alongside offline PDF tools.',
+    imageSrc: '/assets/aistudio/Screenshot_20270102_213432_Smart_Scanner_a1209636.jpg',
+    imageAlt: 'Smart Scanner Tools hub top view in True OLED Dark Mode showing Import, Create PDF, Resize, and PDF Studio',
+  },
+  {
+    id: 'oled-security-scan',
+    title: 'Security & Smart Scan',
+    caption: 'Protect, Unlock, Signature, ZIP, QR & dedicated scan modes.',
+    imageSrc: '/assets/aistudio/Screenshot_20270102_213440_Smart_Scanner_c471b4e6.jpg',
+    imageAlt: 'Smart Scanner Tools hub showing Security & Export and Smart Scan modes in True OLED Dark Mode',
   },
 ];
 
@@ -110,8 +199,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'merge-pdf',
     title: 'Merge PDF',
-    summary: 'Combine multiple scanned documents and imported PDFs into one ordered file locally on your phone.',
-    specNote: 'Multi-file order · Zero file-count upload caps',
+    summary: 'Combine multiple PDFs and scans in custom order.',
     categories: ['PDF'],
     keywords: ['combine', 'join', 'binder', 'multi-page'],
     iconName: 'merge',
@@ -119,17 +207,15 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'split-pages',
     title: 'Split Pages',
-    summary: 'Extract custom page ranges or split multi-page PDFs into separate standalone documents in seconds.',
-    specNote: 'Custom ranges · Single-page burst mode',
+    summary: 'Extract custom ranges or burst pages into separate files.',
     categories: ['PDF'],
     keywords: ['extract', 'range', 'separate', 'divide'],
     iconName: 'split',
   },
   {
     id: 'compress-pdf',
-    title: 'Compress PDF (Exact KB Solver)',
-    summary: 'Shrink large PDFs to an exact target KB or MB ceiling for strict government, university, and job portals.',
-    specNote: 'Iterative target-KB solver · Live size preview',
+    title: 'Compress PDF (Exact KB)',
+    summary: 'Shrink PDFs to strict target KB or MB portal limits.',
     categories: ['PDF', 'Resize'],
     keywords: ['kb', 'mb', 'shrink', 'reduce size', 'portal', 'optimize'],
     iconName: 'compress',
@@ -137,17 +223,15 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'organize-pages',
     title: 'Organize Pages',
-    summary: 'Visually drag to reorder pages, rotate 90° steps, duplicate sheets, or remove unwanted pages from any PDF.',
-    specNote: 'Thumbnail grid · Rotate & reorder',
+    summary: 'Drag to reorder, rotate 90°, or delete pages visually.',
     categories: ['PDF'],
     keywords: ['reorder', 'rotate', 'delete page', 'rearrange'],
     iconName: 'organize',
   },
   {
     id: 'protect-pdf',
-    title: 'Password Protect PDF',
-    summary: 'Encrypt confidential contracts, IDs, and tax statements with standard PDF password protection before sharing.',
-    specNote: 'Local encryption · Password never transmitted',
+    title: 'Protect PDF',
+    summary: 'Encrypt confidential PDFs with a local password.',
     categories: ['PDF'],
     keywords: ['encrypt', 'security', 'lock', 'password', 'aes'],
     iconName: 'lock',
@@ -155,17 +239,15 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'unlock-pdf',
     title: 'Unlock PDF',
-    summary: 'Remove repeated password prompts from protected PDFs you own after verifying the password locally.',
-    specNote: 'On-device decryption · Instant clean save',
+    summary: 'Remove password prompts from PDFs you own.',
     categories: ['PDF'],
     keywords: ['decrypt', 'remove password', 'open'],
     iconName: 'unlock',
   },
   {
     id: 'watermark-studio',
-    title: 'Watermark Studio',
-    summary: 'Apply custom diagonal or tiled text watermarks ("CONFIDENTIAL", "COPY") with adjustable opacity and color.',
-    specNote: 'Custom text · Opacity, angle & tiling',
+    title: 'Watermark',
+    summary: 'Stamp diagonal or tiled text overlays with custom opacity.',
     categories: ['PDF'],
     keywords: ['stamp', 'confidential', 'draft', 'overlay'],
     iconName: 'watermark',
@@ -173,26 +255,23 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'page-numbers',
     title: 'Page Numbers',
-    summary: 'Insert clean header or footer numbering across reports and legal filings with customizable position and format.',
-    specNote: 'Page X of Y · Header & footer alignment',
+    summary: 'Add clean header or footer numbering across documents.',
     categories: ['PDF'],
     keywords: ['pagination', 'footer', 'header', 'index'],
     iconName: 'numbers',
   },
   {
     id: 'fillable-forms-markup',
-    title: 'Fillable PDF Forms & Markup',
-    summary: 'Fill interactive PDF form fields, highlight text, add ink annotations, or whiteout sensitive lines offline.',
-    specNote: 'AcroForm support · Highlight & whiteout',
+    title: 'Forms & Markup',
+    summary: 'Fill PDF fields, highlight text, annotate, or whiteout.',
     categories: ['PDF'],
     keywords: ['form', 'annotate', 'highlight', 'whiteout', 'sign'],
     iconName: 'forms',
   },
   {
     id: 'create-pdf',
-    title: 'Create PDF Studio',
-    summary: 'Author clean multi-page PDF documents from scratch, structured notes, or clipboard text without external editors.',
-    specNote: 'A4 & Letter layouts · Clean typography',
+    title: 'Create PDF',
+    summary: 'Author clean A4 or Letter PDFs from notes and text.',
     categories: ['Convert'],
     keywords: ['new pdf', 'notes', 'text to pdf', 'write'],
     iconName: 'create',
@@ -200,8 +279,7 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'docx-to-pdf',
     title: 'Word (.docx) to PDF',
-    summary: 'Convert Microsoft Word (.docx) and plain text documents into crisp, share-ready PDFs completely on-device.',
-    specNote: 'Direct .docx rendering · Offline conversion',
+    summary: 'Convert Word documents into crisp PDFs offline.',
     categories: ['Convert'],
     keywords: ['word', 'docx', 'document', 'office', 'text'],
     iconName: 'docx',
@@ -209,44 +287,39 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   {
     id: 'images-to-pdf',
     title: 'Images to PDF',
-    summary: 'Select photos via Android Photo Picker and compile them into framed A4, Letter, or original-aspect PDFs.',
-    specNote: 'Zero-permission Photo Picker · Margin control',
+    summary: 'Compile selected photos into framed multi-page PDFs.',
     categories: ['Convert'],
     keywords: ['jpg to pdf', 'png to pdf', 'gallery', 'photos'],
     iconName: 'img2pdf',
   },
   {
     id: 'pdf-to-images',
-    title: 'PDF to Images & Long Image',
-    summary: 'Export PDF pages as high-resolution PNG/JPEG images or stitch pages into one continuous vertical long image.',
-    specNote: 'High-DPI export · Seamless vertical stitch',
+    title: 'PDF to Image',
+    summary: 'Export pages as crisp PNG/JPG or one continuous long image.',
     categories: ['Convert'],
     keywords: ['pdf to jpg', 'pdf to png', 'long image', 'stitch'],
     iconName: 'pdf2img',
   },
   {
     id: 'zip-archive',
-    title: 'ZIP Archive Studio',
-    summary: 'Bundle multiple PDFs, scanned batches, and resized images into a single clean .zip file for email or portal upload.',
-    specNote: 'Multi-document packaging · One-tap share',
+    title: 'ZIP Archive',
+    summary: 'Bundle multiple PDFs and scans into one .zip package.',
     categories: ['Convert'],
     keywords: ['zip', 'archive', 'bundle', 'package'],
     iconName: 'zip',
   },
   {
     id: 'photo-doc-resizer',
-    title: 'Photo & Document Resizer',
-    summary: 'Resize passport photos, exam uploads, and scanned pages to exact pixel, mm/cm, DPI, and target KB specifications.',
-    specNote: 'Exact px / cm / 150–600 DPI & target KB',
+    title: 'Photo & Doc Resizer',
+    summary: 'Resize to exact px, cm/mm, 150–600 DPI, and target KB.',
     categories: ['Resize'],
     keywords: ['passport', 'exam', 'dpi', 'pixels', 'kb', 'dimensions'],
     iconName: 'resizer',
   },
   {
     id: 'signature-resizer',
-    title: 'Signature Resizer & Cleaner',
-    summary: 'Extract ink signatures from paper and export to exact portal pixel dimensions and strict 10–50 KB limits.',
-    specNote: 'Paper background cleanup · Exact px & KB',
+    title: 'Signature Resizer',
+    summary: 'Clean paper ink and export to exact portal px & 10–50 KB.',
     categories: ['Resize'],
     keywords: ['signature', 'ink', 'portal', '140x60', '20kb'],
     iconName: 'sigresize',
@@ -255,62 +328,62 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
 
 export const PRIVACY_COMPARISON_ROWS = [
   {
-    dimension: 'Document & OCR Processing',
-    smartScanner: '100% local on your Android CPU/NPU — zero cloud servers',
-    typicalCloudApp: 'Uploaded to remote servers for OCR or PDF conversion',
+    dimension: 'Scanning & OCR',
+    smartScanner: '100% local on Android hardware',
+    typicalCloudApp: 'Uploaded to remote cloud servers',
   },
   {
-    dimension: 'Account & Login Requirement',
-    smartScanner: 'None — open and scan immediately with zero sign-up',
-    typicalCloudApp: 'Mandatory account registration or email wall',
+    dimension: 'Account Required',
+    smartScanner: 'None — instant access',
+    typicalCloudApp: 'Mandatory login or email wall',
   },
   {
-    dimension: 'Storage Permission Scope',
-    smartScanner: 'Official Android Photo Picker — zero broad all-files access',
-    typicalCloudApp: 'Requests broad gallery or full storage read permissions',
+    dimension: 'Storage Access',
+    smartScanner: 'System Photo Picker (selected files only)',
+    typicalCloudApp: 'Broad gallery or all-files read access',
   },
   {
-    dimension: 'Signatures & PDF Passwords',
-    smartScanner: 'Kept strictly in private device sandbox & local memory',
-    typicalCloudApp: 'Synced or cached in third-party cloud workspaces',
+    dimension: 'Signatures & Locks',
+    smartScanner: 'Private local app sandbox only',
+    typicalCloudApp: 'Synced to third-party cloud storage',
   },
 ] as const;
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'cloud-uploads',
-    question: 'Are my scanned documents, ID cards, or PDFs ever uploaded to a server?',
+    question: 'Are my scans or PDFs ever uploaded to a server?',
     answer:
-      'Never. Radius Smart Apps does not operate document storage or cloud OCR servers. Every scan, ID card layout, extracted OCR text block, ink signature, and password-protected PDF is processed and stored 100% locally on your Android device. Files only leave your phone when you explicitly export or tap Android Share.',
+      'Never. Every scan, OCR extraction, signature, and encrypted PDF runs 100% locally on your Android phone and leaves only when you tap Share or Export.',
   },
   {
     id: 'photo-picker',
-    question: 'Why does Smart Scanner not ask for broad "All Files" or gallery permissions?',
+    question: 'Why are no broad gallery or storage permissions needed?',
     answer:
-      'Smart Scanner uses Android’s official system Photo Picker and Document Picker. Instead of granting an app access to your entire photo library, Android only passes the specific image, PDF, or Word (.docx) file you explicitly select for that task.',
+      'Smart Scanner uses Android’s official Photo Picker and Document Picker, opening only the specific file you select.',
   },
   {
     id: 'offline-ocr-tools',
-    question: 'Do OCR text recognition and the 15+ PDF tools work completely offline?',
+    question: 'Do OCR and all 15+ PDF tools work offline?',
     answer:
-      'Yes. Edge detection, Magic Color enhancement, on-device OCR text extraction, Signature Studio, PDF merging, splitting, exact-KB compression, password locking, Word (.docx) to PDF conversion, and photo/signature resizing all run locally without an internet connection.',
+      'Yes. Scanning, filters, OCR, signatures, Word-to-PDF, exact-KB compression, password locking, and resizing work without internet.',
   },
   {
     id: 'exact-kb-resizer',
-    question: 'How does exact KB compression and resizing work for passport or exam portals?',
+    question: 'How does exact-KB compression and resizing work?',
     answer:
-      'Both Compress PDF and the Photo/Document/Signature Resizer include an on-device target-KB solver alongside exact pixel, millimeter/centimeter, and DPI presets. You can specify a strict ceiling (such as 20 KB for a signature, 50 KB for a passport photo, or 300 KB for a multi-page PDF) and preview clarity before saving.',
+      'Set a target KB ceiling alongside exact pixel, mm/cm, or DPI dimensions for passport, signature, and government portal uploads.',
   },
   {
     id: 'ads-and-consent',
-    question: 'How is Smart Scanner free, and how can I manage advertising privacy choices?',
+    question: 'How is the app free, and how do I manage ad privacy?',
     answer:
-      'Smart Scanner is free to use and supported by Google AdMob banner and occasional interstitial ads. Where applicable (including the EEA, UK, Switzerland, and U.S. states), Google’s User Messaging Platform (UMP) lets you choose your consent preferences. You can review or change your choice anytime inside Smart Scanner via Settings → Privacy and ads → Manage ad privacy choices.',
+      'Smart Scanner is free and supported by Google AdMob. Manage consent anytime in Settings → Privacy and ads → Manage ad privacy choices.',
   },
   {
     id: 'backups-and-deletion',
-    question: 'Where are my files stored, and how do I back them up or delete them?',
+    question: 'Where are files stored, and how do I delete them?',
     answer:
-      'Your workspace folders and scans live in Android’s private app storage (com.radius.smartscanner.cxxlwa), isolated from other apps. You can export PDFs, images, or ZIP archives to any folder or backup service you choose, and deleting a scan—or uninstalling the app—permanently removes local app data from your device.',
+      'Files stay in isolated app storage (com.radius.smartscanner.cxxlwa). Export anytime, or delete scans and uninstall to erase local data permanently.',
   },
 ];
