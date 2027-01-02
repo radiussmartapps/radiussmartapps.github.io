@@ -68,8 +68,15 @@ test('privacy-policy.html and terms.html remain standalone HTML pages with requi
   assert.ok(termsHtml.includes(BRAND_CONFIG.packageId));
 });
 
-test('GitHub Pages deployment files (.nojekyll and deploy.yml) are present', () => {
+test('GitHub Pages deployment files (.nojekyll and Node 24 deploy.yml) are present', () => {
   assert.ok(fs.existsSync(path.join(ROOT, '.nojekyll')));
   assert.ok(fs.existsSync(path.join(ROOT, 'public/.nojekyll')));
-  assert.ok(fs.existsSync(path.join(ROOT, '.github/workflows/deploy.yml')));
+  const workflowPath = path.join(ROOT, '.github/workflows/deploy.yml');
+  assert.ok(fs.existsSync(workflowPath));
+  const workflow = fs.readFileSync(workflowPath, 'utf-8');
+  assert.ok(workflow.includes('actions/checkout@v7'));
+  assert.ok(workflow.includes('actions/setup-node@v7'));
+  assert.ok(workflow.includes('actions/configure-pages@v6'));
+  assert.ok(workflow.includes('actions/upload-pages-artifact@v5'));
+  assert.ok(workflow.includes('actions/deploy-pages@v5'));
 });
